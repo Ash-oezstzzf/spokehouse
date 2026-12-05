@@ -1,0 +1,257 @@
+<section class="section booking-hero u-grid-bg" aria-labelledby="booking-title">
+  <div class="container booking-hero__inner">
+    <svg class="booking-hero__wheel" viewBox="0 0 32 32" aria-hidden="true" focusable="false"
+      fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round">
+      <circle cx="16" cy="16" r="14" />
+      <circle cx="16" cy="16" r="12.8" stroke-width="0.3" />
+      <circle cx="16" cy="16" r="3" />
+      <path d="M16 13V2M16 19v11M13 16H2M19 16h11M13.9 13.9 6.1 6.1M18.1 18.1l7.8 7.8M18.1 13.9l7.8-7.8M13.9 18.1l-7.8 7.8" />
+    </svg>
+    <p class="u-label">{{ C.label }}</p>
+    <h1 id="booking-title" class="booking-hero__title dim-rule">{{ C.title }}</h1>
+    <p class="u-lead">{{ C.intro }}</p>
+
+    @if (!live) {
+      <div class="notice" role="note">
+        <svg class="notice__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"
+          fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 11v6M12 7.5v.01" stroke-width="2.25" />
+        </svg>
+        <p><strong>{{ C.demoNoticeTitle }}.</strong> {{ C.demoNotice }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<div class="container booking-body">
+  <div class="booking-layout">
+    <div class="booking-main">
+      @if (confirmed(); as done) {
+        <app-booking-confirmation [request]="done.request" [result]="done.result" (again)="newRequest()" />
+      } @else {
+        @if (summary().length) {
+          <div class="alert alert--error summary" tabindex="-1" #errorSummary
+            aria-labelledby="booking-summary-title">
+            <h2 id="booking-summary-title" class="alert__title summary__title">{{ summaryTitle() }}</h2>
+            <ul class="summary__list">
+              @for (item of summary(); track item.field) {
+                <li>
+                  <a [href]="'#' + item.targetId" (click)="focusField($event, item.targetId)">{{ item.message }}</a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (submitError(); as message) {
+          <div class="alert alert--error summary" role="alert">
+            <p class="alert__title">{{ C.errorPrefix }} {{ message }}</p>
+            @if (live) {
+              <p class="cluster submit-contact">
+                <a class="btn btn--secondary btn--sm" [href]="business.phoneHref">Call {{ business.phone }}</a>
+                <a class="btn btn--ghost btn--sm" [href]="business.emailHref">Email {{ business.email }}</a>
+              </p>
+            }
+          </div>
+        }
+
+        <form class="sheet" [formGroup]="form" (ngSubmit)="onSubmit()" [attr.aria-busy]="pending() || null"
+          aria-labelledby="booking-title">
+          <p class="sheet__req u-muted">{{ C.required }}</p>
+
+          <!-- 01 About you -->
+          <div class="sheet__group">
+            <h2 class="sheet__heading"><span class="sheet__num" aria-hidden="true">01</span> {{ C.sections.you }}</h2>
+
+            <div class="sheet__grid">
+              <div class="field sheet__full">
+                <label class="field__label" for="booking-name">
+                  {{ C.fields.name.label }} <span class="field__req" aria-hidden="true">*</span>
+                </label>
+                <input id="booking-name" class="input" type="text" formControlName="name" autocomplete="name"
+                  required [attr.maxlength]="nameMax" [attr.aria-invalid]="errors().name ? 'true' : null"
+                  [attr.aria-describedby]="describedBy('name')" />
+                @if (errors().name; as msg) {
+                  <p class="field__error" id="booking-name-error"><span>{{ C.errorPrefix }} {{ msg }}</span></p>
+                }
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-email">
+                  {{ C.fields.email.label }} <span class="field__req" aria-hidden="true">*</span>
+                </label>
+                <input id="booking-email" class="input" type="email" formControlName="email" autocomplete="email"
+                  spellcheck="false" required [attr.aria-invalid]="errors().email ? 'true' : null"
+                  [attr.aria-describedby]="describedBy('email')" />
+                @if (errors().email; as msg) {
+                  <p class="field__error" id="booking-email-error"><span>{{ C.errorPrefix }} {{ msg }}</span></p>
+                }
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-phone">{{ C.fields.phone.label }}</label>
+                <input id="booking-phone" class="input" type="tel" formControlName="phone" autocomplete="tel"
+                  [attr.aria-invalid]="errors().phone ? 'true' : null"
+                  [attr.aria-describedby]="describedBy('phone')" />
+                @if (errors().phone; as msg) {
+                  <p class="field__error" id="booking-phone-error"><span>{{ C.errorPrefix }} {{ msg }}</span></p>
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 The job -->
+          <div class="sheet__group">
+            <h2 class="sheet__heading"><span class="sheet__num" aria-hidden="true">02</span> {{ C.sections.job }}</h2>
+
+            <div class="sheet__grid">
+              <div class="field">
+                <label class="field__label" for="booking-service">
+                  {{ C.fields.service.label }} <span class="field__req" aria-hidden="true">*</span>
+                </label>
+                <select id="booking-service" class="select" formControlName="service" required
+                  [attr.aria-invalid]="errors().service ? 'true' : null"
+                  [attr.aria-describedby]="describedBy('service')">
+                  <option value="" disabled>{{ C.fields.service.placeholder }}</option>
+                  @for (group of serviceGroups; track group.label) {
+                    <optgroup [label]="group.label">
+                      @for (opt of group.options; track opt.id) {
+                        <option [value]="opt.id">{{ opt.label }}</option>
+                      }
+                    </optgroup>
+                  }
+                  <optgroup [label]="C.extraServices.groupLabel">
+                    @for (opt of extraServices; track opt.id) {
+                      <option [value]="opt.id">{{ opt.label }}</option>
+                    }
+                  </optgroup>
+                </select>
+                @if (errors().service; as msg) {
+                  <p class="field__error" id="booking-service-error"><span>{{ C.errorPrefix }} {{ msg }}</span></p>
+                }
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-bikeType">
+                  {{ C.fields.bikeType.label }} <span class="field__req" aria-hidden="true">*</span>
+                </label>
+                <select id="booking-bikeType" class="select" formControlName="bikeType" required
+                  [attr.aria-invalid]="errors().bikeType ? 'true' : null"
+                  [attr.aria-describedby]="describedBy('bikeType')">
+                  <option value="" disabled>{{ C.fields.bikeType.placeholder }}</option>
+                  @for (opt of bikeTypes; track opt.id) {
+                    <option [value]="opt.id">{{ opt.label }}</option>
+                  }
+                </select>
+                @if (errors().bikeType; as msg) {
+                  <p class="field__error" id="booking-bikeType-error"><span>{{ C.errorPrefix }} {{ msg }}</span></p>
+                }
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-date">
+                  {{ C.fields.date.label }} <span class="field__req" aria-hidden="true">*</span>
+                </label>
+                <p class="field__hint" id="booking-date-hint">{{ C.fields.date.hint }}</p>
+                <input id="booking-date" class="input u-mono" type="date" formControlName="date" required
+                  [attr.min]="minDate()" [attr.max]="maxDate()"
+                  [attr.aria-invalid]="errors().date ? 'true' : null"
+                  [attr.aria-describedby]="describedBy('date', 'booking-date-hint')" />
+                @if (errors().date; as msg) {
+                  <p class="field__error" id="booking-date-error"><span>{{ C.errorPrefix }} {{ msg }}</span></p>
+                } @else if (datePicked()) {
+                  <p class="sheet__picked u-mono">{{ datePicked() }}</p>
+                }
+              </div>
+
+              <fieldset class="field slot" [attr.aria-describedby]="describedBy('slot')">
+                <legend class="field__label">
+                  {{ C.fields.slot.label }} <span class="field__req" aria-hidden="true">*</span>
+                </legend>
+                <div class="slot__options">
+                  @for (opt of slots; track opt.id) {
+                    <label class="check slot__option" [for]="'booking-slot-' + opt.id">
+                      <input type="radio" [id]="'booking-slot-' + opt.id" formControlName="slot" [value]="opt.id"
+                        name="slot" required [attr.aria-invalid]="errors().slot ? 'true' : null" />
+                      <span>{{ opt.label }}</span>
+                    </label>
+                  }
+                </div>
+                @if (errors().slot; as msg) {
+                  <p class="field__error" id="booking-slot-error"><span>{{ C.errorPrefix }} {{ msg }}</span></p>
+                }
+              </fieldset>
+
+              <div class="field sheet__full">
+                <label class="field__label" for="booking-message">
+                  {{ C.fields.message.label }} <span class="field__req" aria-hidden="true">*</span>
+                </label>
+                <p class="field__hint" id="booking-message-hint">{{ C.fields.message.hint }}</p>
+                <textarea id="booking-message" class="textarea" formControlName="message" rows="6" required
+                  [attr.aria-invalid]="errors().message ? 'true' : null"
+                  [attr.aria-describedby]="describedBy('message', 'booking-message-hint', 'booking-message-count')"></textarea>
+                <div class="counter-row">
+                  @if (errors().message; as msg) {
+                    <p class="field__error" id="booking-message-error"><span>{{ C.errorPrefix }} {{ msg }}</span></p>
+                  }
+                  <p class="counter u-mono" id="booking-message-count" [class.counter--over]="messageCount() > messageMax">
+                    {{ counterText() }}
+                  </p>
+                </div>
+                <p class="visually-hidden" aria-live="polite" data-testid="counter-live">{{ counterAnnouncement() }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Consent + submit -->
+          <div class="sheet__group sheet__group--last">
+            <div class="field">
+              <label class="check consent" for="booking-consent">
+                <input id="booking-consent" type="checkbox" formControlName="consent" required
+                  [attr.aria-invalid]="errors().consent ? 'true' : null"
+                  [attr.aria-describedby]="describedBy('consent')" />
+                <span>{{ C.fields.consent.label }} <span class="field__req" aria-hidden="true">*</span></span>
+              </label>
+              @if (errors().consent; as msg) {
+                <p class="field__error" id="booking-consent-error"><span>{{ C.errorPrefix }} {{ msg }}</span></p>
+              }
+            </div>
+
+            <button type="submit" class="btn btn--primary sheet__submit">
+              {{ pending() ? C.submitting : live ? C.liveSubmit : C.submit }} <span aria-hidden="true">→</span>
+            </button>
+            @if (live) {
+              <p class="visually-hidden" aria-live="polite">{{ pending() ? C.submitting : '' }}</p>
+            }
+          </div>
+        </form>
+      }
+    </div>
+
+    <aside class="booking-aside" aria-labelledby="booking-next-title">
+      <div class="aside-card">
+        <p class="u-label">{{ C.next.label }}</p>
+        <h2 id="booking-next-title" class="aside-card__title">{{ C.next.title }}</h2>
+        <ol class="steps">
+          @for (step of C.next.steps; track $index) {
+            <li class="steps__item">
+              <span class="steps__num u-mono" aria-hidden="true">{{ '0' + ($index + 1) }}</span>
+              <span>{{ step }}</span>
+            </li>
+          }
+        </ol>
+        <hr class="chain" />
+        <app-open-status-badge />
+        <p class="aside-card__contact">
+          {{ C.next.callUsLead }}
+          <a class="aside-card__link u-mono" [href]="business.phoneHref">{{ C.next.callUs }}</a>
+        </p>
+        <p class="aside-card__contact">
+          {{ C.next.emailLead }}
+          <a class="aside-card__link u-mono" [href]="business.emailHref">{{ business.email }}</a>
+        </p>
+      </div>
+    </aside>
+  </div>
+</div>

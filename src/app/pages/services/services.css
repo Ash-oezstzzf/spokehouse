@@ -1,0 +1,135 @@
+:host { display: block; }
+
+/* ---------- Page head: copy + rate card ---------- */
+.head {
+  padding-block: clamp(var(--sp-6), 5vw, var(--sp-8));
+  border-bottom: 1px solid var(--c-border-subtle);
+}
+.head__grid {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: start;
+}
+.head__copy { display: flex; flex-direction: column; gap: var(--sp-4); }
+.head__copy h1 { margin-bottom: var(--sp-2); }
+
+.note {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  max-width: 34rem;
+  margin-top: var(--sp-2);
+  padding: var(--sp-4);
+  background: var(--c-surface);
+  border: 1px dashed var(--c-border);
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+}
+.note__icon { color: var(--c-line); margin-top: 0.1rem; }
+.note__label { margin-right: var(--sp-1); font-weight: 700; }
+
+.glance {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.glance__title {
+  padding: var(--sp-4) var(--sp-4) var(--sp-3);
+  font-size: var(--fs-lg);
+}
+
+.ratecard { font-size: var(--fs-sm); }
+.ratecard thead th { white-space: nowrap; }
+.ratecard__group th {
+  padding-block: var(--sp-2);
+  background: var(--c-bg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-line);
+}
+.ratecard__name a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  color: var(--c-text);
+  text-decoration-color: var(--c-border);
+}
+.ratecard__name a:hover { color: var(--c-line); text-decoration-color: currentColor; }
+.ratecard__time { color: var(--c-muted); font-size: var(--fs-xs); }
+.ratecard__price { font-size: var(--fs-base); }
+.ratecard tbody:last-of-type tr:last-child > * { border-bottom: 0; }
+
+/* Phone: stacked rows "name ....... £15" with the time underneath. */
+@media (max-width: 39.99rem) {
+  .ratecard, .ratecard tbody, .ratecard tr, .ratecard th, .ratecard td { display: block; }
+  .ratecard thead {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ratecard .ratecard__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--c-border-subtle);
+  }
+  .ratecard__row > th, .ratecard__row > td { padding: 0; border: 0; }
+  .ratecard .ratecard__name { display: flex; align-items: baseline; gap: var(--sp-2); min-width: 0; }
+  .ratecard__name a { min-height: var(--tap); flex: 0 1 auto; }
+  /* dotted leader between the name and the price, like a menu board */
+  .ratecard__name::after {
+    content: "";
+    flex: 1 1 1rem;
+    align-self: center;
+    border-bottom: 2px dotted var(--c-border-subtle);
+  }
+  .ratecard .ratecard__price { grid-column: 2; grid-row: 1; align-self: center; font-size: var(--fs-lg); }
+  .ratecard .ratecard__time { grid-column: 1 / -1; grid-row: 2; margin-top: calc(var(--sp-2) * -1); }
+  .ratecard tbody:last-of-type .ratecard__row:last-child { border-bottom: 0; }
+}
+@media (min-width: 40rem) {
+  .ratecard__name, .ratecard__price { vertical-align: middle; }
+  .ratecard__time { vertical-align: middle; }
+  .ratecard__name a { min-height: var(--tap); }
+}
+
+@media (min-width: 64rem) {
+  .head__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--sp-8); }
+  .head__copy { position: sticky; top: calc(var(--header-h) + var(--sp-6)); padding-top: var(--sp-4); }
+}
+
+/* ---------- Category sections ---------- */
+.cat {
+  padding-block: clamp(var(--sp-6), 4vw, var(--sp-7));
+}
+.cat + .cat .cat__grid { border-top: 1px dashed var(--c-border-subtle); padding-top: clamp(var(--sp-6), 4vw, var(--sp-7)); }
+.cat + .cat { padding-top: 0; }
+.cat__grid { display: grid; gap: var(--sp-5); }
+.cat__head { display: flex; flex-direction: column; gap: var(--sp-2); }
+.cat__count { font-size: var(--fs-sm); margin-top: var(--sp-2); }
+.cat__cards { --grid-min: 17rem; }
+
+@media (min-width: 56rem) {
+  .cat__grid { grid-template-columns: 14rem minmax(0, 1fr); gap: var(--sp-7); }
+  .cat__head { position: sticky; top: calc(var(--header-h) + var(--sp-6)); align-self: start; }
+}
+
+/* ---------- FAQ ---------- */
+.faq-sec__grid { display: grid; gap: var(--sp-5); }
+.faq-sec__head { display: flex; flex-direction: column; gap: var(--sp-3); }
+.faq-sec__phone { white-space: nowrap; display: inline-flex; align-items: center; min-height: var(--tap); }
+@media (min-width: 56rem) {
+  .faq-sec__grid { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--sp-8); }
+  .faq-sec__head { position: sticky; top: calc(var(--header-h) + var(--sp-6)); align-self: start; }
+}
+@media (min-width: 40rem) {
+  .ratecard__name { white-space: nowrap; }
+}

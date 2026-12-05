@@ -1,0 +1,24 @@
+:host { display: block; }
+.site-footer { background-color: var(--c-sunken); padding-bottom: var(--sp-6); }
+.site-footer__chain { margin-block: 0 var(--sp-7); }
+.site-footer__grid {
+  display: grid;
+  gap: var(--sp-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.site-footer__col { --stack-gap: var(--sp-3); align-items: flex-start; }
+.site-footer__col h2 { font-size: var(--fs-xs); font-weight: 400; }
+.site-footer__more { padding-inline: 0; min-height: var(--tap); }
+.site-footer__contact a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.site-footer__legal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-border);
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+.site-footer__disclaimer { color: var(--c-text); }
+.site-footer__staff { color: var(--c-muted); font-size: var(--fs-xs); }

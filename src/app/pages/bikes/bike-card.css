@@ -1,0 +1,114 @@
+:host { display: block; height: 100%; }
+
+.bike {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: translate var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.bike:hover, .bike:focus-within { translate: 0 -2px; box-shadow: var(--shadow-lift); }
+@media (prefers-reduced-motion: reduce) {
+  .bike:hover, .bike:focus-within { translate: none; }
+}
+
+/* Drawing panel */
+.bike__figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--sp-7) var(--sp-4) var(--sp-4);
+  background-color: var(--c-sunken);
+  border-bottom: 1px solid var(--c-border);
+}
+.bike__art { width: 100%; max-width: 26rem; }
+.bike__tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: var(--sp-1) var(--sp-3);
+  background: var(--c-surface);
+  border-right: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+  border-bottom-right-radius: var(--r-md);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.bike__dwg { position: absolute; top: var(--sp-2); right: var(--sp-3); }
+.bike__stamp {
+  position: absolute;
+  right: var(--sp-4);
+  bottom: var(--sp-4);
+  padding: var(--sp-1) var(--sp-3);
+  border: 2px solid var(--c-bad);
+  border-radius: var(--r-sm);
+  color: var(--c-bad);
+  background: var(--c-surface);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  rotate: -8deg;
+}
+
+/* Body */
+.bike__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  flex: 1;
+  padding: var(--sp-5);
+}
+.bike__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+}
+.bike__head .u-label { grid-column: 1 / -1; }
+.bike__name { font-size: var(--fs-xl); }
+.bike__head .badge { justify-self: end; white-space: nowrap; }
+.bike__desc { color: var(--c-muted); }
+
+/* Spec sheet */
+.spec {
+  margin: 0;
+  border-top: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-sm);
+}
+.spec__row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+}
+.spec__row + .spec__row { border-top: 1px dashed var(--c-border-subtle); }
+.spec dt {
+  color: var(--c-muted);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-top: 0.1rem;
+}
+.spec dd { margin: 0; }
+
+.bike__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin-top: auto;
+}
+.bike__price { font-size: var(--fs-2xl); line-height: 1.1; }
+.bike--reserved .bike__price .u-price { color: var(--c-muted); }

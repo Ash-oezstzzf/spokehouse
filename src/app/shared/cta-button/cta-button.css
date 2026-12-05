@@ -1,0 +1,2 @@
+:host { display: inline-flex; max-width: 100%; }
+:host:has(.btn--block) { display: flex; }

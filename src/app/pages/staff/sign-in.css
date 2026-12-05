@@ -1,0 +1,31 @@
+:host { display: block; }
+
+.signin { min-height: 70vh; }
+.signin__grid { display: grid; gap: var(--sp-6); align-items: center; }
+.signin__intro { display: grid; gap: var(--sp-4); }
+.signin__title { font-size: var(--fs-3xl); }
+.signin__art { width: min(16rem, 70%); color: var(--c-line); margin-top: var(--sp-4); }
+
+.signin__card {
+  padding: clamp(var(--sp-5), 4vw, var(--sp-6));
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-top: 4px solid var(--c-accent);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lift);
+  width: 100%;
+  max-width: 28rem;
+  justify-self: center;
+}
+.signin__card .alert p { margin: 0; }
+.signin__label-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.signin__toggle { min-height: 32px; padding-block: 0; }
+.signin__switch { justify-self: center; align-self: center; }
+
+@media (min-width: 56rem) {
+  .signin__grid { grid-template-columns: minmax(0, 1fr) 26rem; gap: var(--sp-8); }
+  .signin__card { justify-self: end; }
+}
+@media (max-width: 55.99rem) {
+  .signin__art { display: none; }
+}

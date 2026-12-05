@@ -1,0 +1,115 @@
+<!-- 1. Hero -->
+<section class="hero u-grid-bg" aria-labelledby="home-title">
+  <div class="container hero__grid">
+    <div class="hero__copy stack">
+      <p class="u-label">{{ c.hero.eyebrow }}</p>
+      <h1 id="home-title" class="hero__title">{{ c.hero.title }}</h1>
+      <p class="u-lead hero__lead">{{ c.hero.lead }}</p>
+      <div class="hero__facts">
+        <app-open-status-badge [live]="true" />
+        <p class="hero__address">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M10 18s6-5.4 6-10a6 6 0 0 0-12 0c0 4.6 6 10 6 10z" />
+            <circle cx="10" cy="8" r="2.2" />
+          </svg>
+          <span class="visually-hidden">{{ c.hero.addressLabel }}: </span>{{ c.hero.address }}
+        </p>
+      </div>
+      <div class="cluster hero__ctas">
+        <app-cta-button link="/booking" [label]="cta.book" [arrow]="true" />
+        <app-cta-button link="/services" [label]="cta.prices" variant="secondary" />
+      </div>
+    </div>
+    <figure class="hero__figure">
+      <figcaption class="hero__fig-label u-label" aria-hidden="true">{{ c.hero.figure }}</figcaption>
+      <app-hero-bike />
+    </figure>
+  </div>
+</section>
+
+<!-- 2. Popular services -->
+<section class="section" aria-labelledby="home-popular">
+  <div class="container">
+    <div class="sec-head">
+      <div class="stack sec-head__titles">
+        <p class="u-label" aria-hidden="true">{{ c.popular.label }}</p>
+        <h2 id="home-popular" class="dim-rule">{{ c.popular.title }}</h2>
+      </div>
+      <a class="btn btn--ghost sec-head__link" routerLink="/services"
+        >{{ c.popular.all }} <span aria-hidden="true">→</span></a
+      >
+    </div>
+    <ul class="popular" role="list">
+      @for (s of popular; track s.id) {
+        <li><app-service-card [service]="s" [compact]="true" /></li>
+      }
+    </ul>
+  </div>
+</section>
+
+<div class="container"><hr class="chain" aria-hidden="true" /></div>
+
+<!-- 3. How it works -->
+<section class="section steps-section" aria-labelledby="home-steps">
+  <div class="container">
+    <div class="stack sec-head__titles">
+      <p class="u-label" aria-hidden="true">{{ c.steps.label }}</p>
+      <h2 id="home-steps" class="dim-rule">{{ c.steps.title }}</h2>
+    </div>
+    <ol class="steps" role="list">
+      @for (step of c.steps.items; track step.title; let i = $index) {
+        <li class="step">
+          <span class="step__num u-mono" aria-hidden="true">{{ '0' + (i + 1) }}</span>
+          <h3 class="step__title"><span class="visually-hidden">Step {{ i + 1 }}: </span>{{ step.title }}</h3>
+          <p class="step__text">{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- 4 + 5. Refurbished teaser, hours & address -->
+<div class="section split-wrap">
+  <div class="container split">
+    <section class="teaser card" aria-labelledby="home-bikes">
+      <p class="u-label" aria-hidden="true">{{ c.bikes.label }}</p>
+      <div class="teaser__body">
+        <div class="stack teaser__copy">
+          <h2 id="home-bikes" class="teaser__title">{{ c.bikes.title }}</h2>
+          <p>{{ bikesText() }}</p>
+        </div>
+        <p class="teaser__count u-mono" aria-hidden="true">
+          <span class="teaser__num">{{ bikeCountLabel() }}</span>
+          <span class="teaser__unit">{{ c.bikes.countUnit }}</span>
+        </p>
+      </div>
+      <ul class="teaser__perks" role="list" [attr.aria-label]="c.bikes.perksLabel">
+        @for (perk of c.bikes.perks; track perk) {
+          <li class="u-mono">{{ perk }}</li>
+        }
+      </ul>
+      <app-cta-button link="/bikes" [label]="c.bikes.link" variant="secondary" [arrow]="true" />
+    </section>
+
+    <section class="visit card" aria-labelledby="home-visit">
+      <p class="u-label" aria-hidden="true">{{ c.visit.label }}</p>
+      <h2 id="home-visit" class="visit__title">{{ c.visit.title }}</h2>
+      <div class="visit__body">
+        <app-hours-table [compact]="true" [caption]="c.visit.hoursCaption" [hideCaption]="true" />
+        <address class="visit__address">
+          <strong>{{ business.name }}</strong><br />
+          {{ business.street }}<br />
+          {{ business.town }}<br />
+          <a class="u-mono" [href]="business.phoneHref">{{ business.phone }}</a>
+        </address>
+      </div>
+      <a class="btn btn--ghost visit__link" routerLink="/visit"
+        >{{ c.visit.link }} <span aria-hidden="true">→</span></a
+      >
+    </section>
+  </div>
+</div>
+
+<!-- 6. Closing CTA -->
+<app-cta-band />

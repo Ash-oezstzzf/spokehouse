@@ -1,0 +1,20 @@
+@if (externalHref(); as href) {
+  <a [class]="classes()" [href]="href" [attr.aria-label]="ariaLabel()"
+    >{{ label() }}
+    @if (arrow()) {
+      <span aria-hidden="true">→</span>
+    }
+  </a>
+} @else {
+  <a
+    [class]="classes()"
+    [routerLink]="link()"
+    [queryParams]="queryParams()"
+    [fragment]="fragment()"
+    [attr.aria-label]="ariaLabel()"
+    >{{ label() }}
+    @if (arrow()) {
+      <span aria-hidden="true">→</span>
+    }
+  </a>
+}

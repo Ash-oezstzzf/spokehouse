@@ -1,0 +1,86 @@
+<section class="head u-grid-bg" aria-labelledby="services-title">
+  <div class="container head__grid">
+    <div class="head__copy">
+      <p class="u-label">{{ c.eyebrow }}</p>
+      <h1 id="services-title" class="dim-rule">{{ c.title }}</h1>
+      <p class="u-lead">{{ c.intro }}</p>
+      <div class="note">
+        <svg class="note__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+          stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M5 3h10l4 4v14H5z" />
+          <path d="M15 3v4h4M8 11h8M8 15h8M8 19h5" />
+        </svg>
+        <p><strong class="u-label note__label">{{ c.priceNoteLabel }}</strong> {{ c.priceNote }}</p>
+      </div>
+    </div>
+
+    <div class="glance">
+      <h2 id="glance-title" class="glance__title">{{ c.glance.title }}</h2>
+      <table class="table ratecard" role="table">
+        <caption class="visually-hidden">{{ c.glance.caption }}</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">{{ c.glance.service }}</th>
+            <th scope="col" role="columnheader">{{ c.glance.duration }}</th>
+            <th scope="col" role="columnheader" class="num">{{ c.glance.price }}</th>
+          </tr>
+        </thead>
+        @for (g of groups; track g.id) {
+          <tbody role="rowgroup">
+            <tr role="row" class="ratecard__group">
+              <th scope="rowgroup" role="rowheader" colspan="3">{{ g.label }}</th>
+            </tr>
+            @for (row of g.services; track row.service.id) {
+              <tr role="row" class="ratecard__row">
+                <th scope="row" role="rowheader" class="ratecard__name">
+                  <a routerLink="/services" [fragment]="row.service.id">{{ row.service.name }}</a>
+                </th>
+                <td role="cell" class="ratecard__time u-mono">{{ row.service.duration }}</td>
+                <td role="cell" class="num u-price ratecard__price">{{ row.price }}</td>
+              </tr>
+            }
+          </tbody>
+        }
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="chain" /></div>
+
+<div class="cats">
+  @for (g of groups; track g.id) {
+    <section class="cat" [attr.id]="'cat-' + g.id" [attr.aria-labelledby]="'cat-' + g.id + '-title'">
+      <div class="container cat__grid">
+        <div class="cat__head">
+          <p class="u-label">{{ g.number }}</p>
+          <h2 class="dim-rule" [id]="'cat-' + g.id + '-title'">{{ g.label }}</h2>
+          <p class="u-mono u-muted cat__count">{{ g.countLabel }}</p>
+        </div>
+        <div class="u-grid-auto cat__cards">
+          @for (row of g.services; track row.service.id) {
+            <app-service-card [service]="row.service" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+</div>
+
+<div class="container"><hr class="chain" /></div>
+
+<section class="section faq-sec" aria-labelledby="faq-title">
+  <div class="container faq-sec__grid">
+    <div class="faq-sec__head">
+      <p class="u-label">{{ c.faq.eyebrow }}</p>
+      <h2 id="faq-title" class="dim-rule">{{ c.faq.title }}</h2>
+      <p class="u-muted">
+        {{ c.faq.stillUnsure }}
+        <a class="u-mono faq-sec__phone" [href]="business.phoneHref">{{ business.phone }}</a>
+      </p>
+    </div>
+    <app-faq-list [items]="faq" />
+  </div>
+</section>
+
+<app-cta-band />

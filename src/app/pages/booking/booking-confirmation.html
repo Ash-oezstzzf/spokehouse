@@ -1,0 +1,57 @@
+<section class="done" aria-labelledby="booking-done-title">
+  <div class="done__head">
+    <svg class="done__icon" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"
+      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="20" cy="20" r="17" />
+      <path d="M12.5 20.5l5 5 10-11" stroke-width="2.5" />
+    </svg>
+    <div class="done__titles">
+      <p class="u-label">{{ stored() ? C.done.liveLabel : C.done.label }}</p>
+      <h2 id="booking-done-title" class="done__title" tabindex="-1" #heading>{{ title() }}</h2>
+    </div>
+  </div>
+
+  @if (reference(); as ref) {
+    <p class="done__note"><strong class="u-mono done__ref">{{ ref }}</strong></p>
+    @if (trackingUrl(); as url) {
+      <div class="track-link">
+        <h3 class="track-link__title">{{ C.done.trackTitle }}</h3>
+        <p class="track-link__text">{{ C.done.trackText }}</p>
+        <p class="track-link__url u-mono"><a [href]="url" data-testid="tracking-link">{{ url }}</a></p>
+        <div class="cluster">
+          <button type="button" class="btn btn--secondary btn--sm" (click)="copyLink(url)">{{ C.done.copy }}</button>
+          <a class="btn btn--ghost btn--sm" [href]="url">{{ C.done.trackOpen }} <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="track-link__status" aria-live="polite">
+          @switch (copyState()) {
+            @case ('copied') { {{ C.done.copied }} }
+            @case ('failed') { {{ C.done.copyFailed }} }
+          }
+        </p>
+      </div>
+    }
+  } @else {
+    <p class="done__note">{{ C.done.demo }}</p>
+  }
+
+  <div class="done__ticket">
+    <h3 class="done__summary-title">{{ C.done.summary }}</h3>
+    <dl class="done__summary">
+      @for (row of rows(); track row.label) {
+        <div class="done__row">
+          <dt>{{ row.label }}</dt>
+          <dd [class.u-mono]="row.mono">{{ row.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+
+  <div class="cluster done__actions">
+    @if (mailtoHref(); as href) {
+      <a class="btn btn--primary" [href]="href">
+        {{ C.done.mailto }} <span aria-hidden="true">→</span>
+      </a>
+    }
+    <button type="button" class="btn btn--secondary" (click)="again.emit()">{{ C.done.again }}</button>
+  </div>
+</section>

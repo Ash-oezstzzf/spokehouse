@@ -1,0 +1,21 @@
+:host { display: block; color: var(--c-line); }
+.bike { display: block; width: 100%; height: auto; overflow: visible; }
+.bike__construct { opacity: 0.35; }
+.bike__tyre, .bike__frame { color: var(--c-text); }
+.bike__spokes { opacity: 0.7; }
+.bike__chain { color: var(--c-muted); }
+.bike__crank { color: var(--c-accent); }
+.bike__text { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; }
+
+.bike__spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bike-spin 1.2s var(--ease-out) 0.15s 1 both;
+}
+@keyframes bike-spin {
+  from { rotate: -180deg; }
+  to { rotate: 0deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bike__spin { animation: none; }
+}

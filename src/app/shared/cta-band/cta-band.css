@@ -1,0 +1,14 @@
+:host { display: block; }
+.cta-band {
+  padding-block: clamp(var(--sp-7), 6vw, var(--sp-8));
+  background-color: var(--c-sunken);
+  border-block: 1px solid var(--c-border-subtle);
+}
+.cta-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+}
+.cta-band__copy { --stack-gap: var(--sp-3); flex: 1 1 22rem; }

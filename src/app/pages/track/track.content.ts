@@ -1,0 +1,31 @@
+export const TRACK_CONTENT = {
+  label: 'Repair tracking',
+  title: 'Your repair',
+  loading: 'Looking up your booking…',
+  referenceLabel: 'Reference',
+  progressTitle: 'Progress',
+  currentStep: 'current step',
+  doneStep: 'done',
+  upcomingStep: 'not yet',
+  detailsTitle: 'Booking details',
+  details: {
+    service: 'Service',
+    bikeType: 'Type of bike',
+    dropOff: 'Drop-off',
+    updated: 'Last update',
+  },
+  noteTitle: 'Note from the workshop',
+  historyTitle: 'History',
+  refresh: 'Refresh status',
+  notFoundTitle: "We couldn't find that booking",
+  notFoundText: 'Check the link, or call us and quote your reference.',
+  errorTitle: "We couldn't load your booking",
+  errorText:
+    "Our booking system didn't answer just now. Please try again in a minute, or call us and quote your reference.",
+  retry: 'Try again',
+  helpTitle: 'Questions?',
+  helpText: 'Call or email us and quote your reference.',
+  cancelledTitle: 'This booking was cancelled',
+  notConnectedText:
+    "Tracking links work once the live backend is connected. On this demo site the booking form doesn't store anything, so there is nothing to track yet.",
+} as const;

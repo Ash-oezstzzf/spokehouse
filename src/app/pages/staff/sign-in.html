@@ -1,0 +1,106 @@
+@if (!enabled) {
+  <section class="section u-grid-bg" aria-label="Staff sign-in">
+    <div class="container">
+      <app-not-connected label="Workshop only" [title]="S.notConnectedTitle" [text]="S.notConnectedText" />
+    </div>
+  </section>
+} @else {
+  <section class="section u-grid-bg signin" aria-labelledby="signin-title">
+    <div class="container signin__grid">
+      <div class="signin__intro">
+        <p class="u-label">{{ C.label }}</p>
+        <h1 id="signin-title" class="signin__title dim-rule">
+          {{ auth.recovery() ? C.newPasswordTitle : mode() === 'reset' ? C.resetTitle : C.title }}
+        </h1>
+        <p class="u-lead">{{ mode() === 'reset' ? C.resetIntro : C.intro }}</p>
+        <svg class="signin__art" viewBox="0 0 160 90" aria-hidden="true" focusable="false" fill="none"
+          stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="34" cy="60" r="24" />
+          <circle cx="126" cy="60" r="24" />
+          <circle cx="34" cy="60" r="2.5" />
+          <circle cx="126" cy="60" r="2.5" />
+          <path d="M34 60l30-34h46l16 34M64 26l18 34h-48M82 60l28-34M58 18h14M104 16h12l-6 10" />
+          <circle cx="82" cy="60" r="5" />
+        </svg>
+      </div>
+
+      <div class="signin__card">
+        @if (auth.recovery()) {
+          @if (info(); as msg) {
+            <div class="alert alert--ok" role="status"><p>{{ msg }}</p></div>
+            <a class="btn btn--primary btn--block" routerLink="/staff">{{ C.goToQueue }} <span aria-hidden="true">→</span></a>
+          } @else {
+            <form class="stack" (ngSubmit)="saveNewPassword()" novalidate>
+              @if (error(); as msg) {
+                <div class="alert alert--error" role="alert"><p>{{ msg }}</p></div>
+              }
+              <div class="field">
+                <label class="field__label" for="staff-new-password">{{ C.newPassword }}</label>
+                <p class="field__hint" id="staff-new-password-hint">{{ C.newPasswordHint }}</p>
+                <input id="staff-new-password" class="input" type="password" autocomplete="new-password"
+                  [formControl]="newPassword" aria-describedby="staff-new-password-hint" minlength="10" required />
+              </div>
+              <button type="submit" class="btn btn--primary btn--block" [attr.aria-busy]="pending() || null">
+                {{ pending() ? C.submitting : C.newPasswordSubmit }}
+              </button>
+            </form>
+          }
+        } @else if (showDenied()) {
+          <div class="stack">
+            <div class="alert alert--error" role="alert"><p>{{ C.notStaff }}</p></div>
+            <p class="u-muted">{{ signedInText() }}</p>
+            <button type="button" class="btn btn--secondary btn--block" (click)="signOut()">{{ C.signOut }}</button>
+          </div>
+        } @else if (auth.isSignedIn() && auth.isStaff()) {
+          <div class="stack">
+            <p>{{ signedInText() }}</p>
+            <a class="btn btn--primary btn--block" routerLink="/staff">{{ C.goToQueue }} <span aria-hidden="true">→</span></a>
+            <button type="button" class="btn btn--ghost" (click)="signOut()">{{ C.signOut }}</button>
+          </div>
+        } @else {
+          <form class="stack" [formGroup]="form" (ngSubmit)="mode() === 'reset' ? requestReset() : signIn()" novalidate>
+            @if (error(); as msg) {
+              <div class="alert alert--error" role="alert" data-testid="signin-error"><p>{{ msg }}</p></div>
+            }
+            @if (info(); as msg) {
+              <div class="alert alert--ok" role="status"><p>{{ msg }}</p></div>
+            }
+
+            <div class="field">
+              <label class="field__label" for="staff-email">{{ C.email }}</label>
+              <input id="staff-email" class="input" type="email" formControlName="email" autocomplete="username"
+                spellcheck="false" required
+                [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid ? 'true' : null" />
+            </div>
+
+            @if (mode() === 'sign-in') {
+              <div class="field">
+                <div class="signin__label-row">
+                  <label class="field__label" for="staff-password">{{ C.password }}</label>
+                  <button type="button" class="btn btn--ghost btn--sm signin__toggle" (click)="showPassword.set(!showPassword())"
+                    [attr.aria-pressed]="showPassword()" aria-controls="staff-password">
+                    {{ showPassword() ? C.hide : C.show }}<span class="visually-hidden"> {{ C.password }}</span>
+                  </button>
+                </div>
+                <input id="staff-password" class="input" [type]="showPassword() ? 'text' : 'password'"
+                  formControlName="password" autocomplete="current-password" required
+                  [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid ? 'true' : null" />
+              </div>
+              <button type="submit" class="btn btn--primary btn--block" [attr.aria-busy]="pending() || null">
+                {{ pending() ? C.submitting : C.submit }} <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="btn btn--ghost signin__switch" (click)="setMode('reset')">{{ C.forgot }}</button>
+            } @else {
+              <button type="submit" class="btn btn--primary btn--block" [attr.aria-busy]="pending() || null">
+                {{ pending() ? C.submitting : C.resetSubmit }}
+              </button>
+              <button type="button" class="btn btn--ghost signin__switch" (click)="setMode('sign-in')">
+                <span aria-hidden="true">←</span> {{ C.backToSignIn }}
+              </button>
+            }
+          </form>
+        }
+      </div>
+    </div>
+  </section>
+}

@@ -1,0 +1,43 @@
+@if (!enabled) {
+  <section class="section u-grid-bg" aria-label="Workshop">
+    <div class="container">
+      <app-not-connected label="Workshop only" [title]="C.notConnectedTitle" [text]="C.notConnectedText" />
+    </div>
+  </section>
+} @else {
+  <section class="staff-hero u-grid-bg" aria-labelledby="staff-title">
+    <div class="container staff-hero__inner">
+      <div class="staff-hero__titles">
+        <p class="u-label">{{ C.label }}</p>
+        <h1 id="staff-title" class="staff-hero__title">{{ C.title }}</h1>
+      </div>
+      <div class="staff-hero__user">
+        <span class="u-muted">{{ signedInAs() }}</span>
+        <button type="button" class="btn btn--secondary btn--sm" (click)="signOut()">{{ C.signOut }}</button>
+      </div>
+    </div>
+    <div class="container">
+      <div class="tabs" role="tablist" aria-label="Workshop sections">
+        @for (t of tabs; track t.id) {
+          <button type="button" role="tab" class="tabs__tab" [id]="'staff-tab-' + t.id"
+            [attr.aria-selected]="tab() === t.id" [attr.aria-controls]="'staff-panel-' + t.id"
+            [attr.tabindex]="tab() === t.id ? 0 : -1" (click)="tab.set(t.id)" (keydown)="onTabKey($event)">
+            {{ t.label }}
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="container staff-body">
+    @if (tab() === 'queue') {
+      <div role="tabpanel" id="staff-panel-queue" aria-labelledby="staff-tab-queue">
+        <app-staff-queue />
+      </div>
+    } @else {
+      <div role="tabpanel" id="staff-panel-bikes" aria-labelledby="staff-tab-bikes">
+        <app-staff-bikes />
+      </div>
+    }
+  </div>
+}

@@ -1,0 +1,152 @@
+<div class="queue" [class.queue--has-selection]="selected()">
+  <div class="toolbar">
+    <div class="toolbar__filters" role="group" [attr.aria-label]="C.filterLabel">
+      @for (f of filters; track f.id) {
+        <button type="button" class="chip" [attr.aria-pressed]="filter() === f.id" (click)="setFilter(f.id)">
+          {{ f.label }} <span class="chip__count u-mono">{{ counts()[f.id] ?? 0 }}</span>
+        </button>
+      }
+    </div>
+    <div class="toolbar__row">
+      <div class="toolbar__search">
+        <label class="visually-hidden" for="queue-search">{{ C.searchLabel }}</label>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+        <input id="queue-search" class="input" type="search" [placeholder]="C.searchPlaceholder" [value]="search()"
+          (input)="onSearch($event)" autocomplete="off" />
+      </div>
+      <p class="toolbar__count u-mono u-muted" aria-live="polite">{{ loading() ? '' : shownCount() }}</p>
+      <button type="button" class="btn btn--secondary btn--sm" (click)="load()" [attr.aria-busy]="loading() || null">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" [class.is-spinning]="loading()">
+          <path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" />
+        </svg>
+        {{ C.refresh }}
+      </button>
+    </div>
+  </div>
+
+  @if (loadError(); as msg) {
+    <div class="alert alert--error" role="alert">
+      <p class="alert__title">{{ msg }}</p>
+      <button type="button" class="btn btn--secondary btn--sm" (click)="load()">{{ C.retry }}</button>
+    </div>
+  } @else if (loading() && !bookings().length) {
+    <p class="queue__loading" role="status"><span class="spinner" aria-hidden="true"></span> {{ C.loading }}</p>
+  } @else {
+    <div class="queue__grid">
+      <div class="queue__list">
+        @for (g of groups(); track g.status) {
+          <section class="group" [attr.aria-labelledby]="'group-' + g.status">
+            <h2 class="group__title" [id]="'group-' + g.status">
+              <span class="st" [class]="'st st--' + g.status">{{ g.label }}</span>
+              <span class="u-mono u-muted group__count">{{ g.items.length }}</span>
+            </h2>
+            <ul class="group__items" role="list">
+              @for (b of g.items; track b.id) {
+                <li>
+                  <button type="button" class="job" [id]="'booking-' + b.id" (click)="select(b)"
+                    [attr.aria-current]="selectedId() === b.id ? 'true' : null">
+                    <span class="job__top">
+                      <span class="job__ref u-mono">{{ b.reference }}</span>
+                      <span class="job__date u-mono">{{ shortDate(b.preferred_date) }} · {{ b.slot === 'morning' ? 'AM' : 'PM' }}</span>
+                    </span>
+                    <span class="job__name">{{ b.name }}</span>
+                    <span class="job__meta">{{ serviceName(b.service) }} · {{ bikeType(b.bike_type) }}</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          </section>
+        } @empty {
+          <p class="queue__empty">{{ C.empty }}</p>
+        }
+      </div>
+
+      <div class="queue__detail">
+        @if (selected(); as b) {
+          <article class="detail" aria-labelledby="detail-title">
+            <button type="button" class="btn btn--ghost btn--sm detail__back" (click)="closeDetail()">
+              <span aria-hidden="true">←</span> {{ C.close }}
+            </button>
+            <header class="detail__head">
+              <h2 id="detail-title" class="detail__title" tabindex="-1" #detailHeading>
+                <span class="u-mono">{{ b.reference }}</span>
+              </h2>
+              <span class="st" [class]="'st st--' + b.status" data-testid="detail-status">{{ labels[b.status] }}</span>
+            </header>
+
+            <dl class="facts">
+              <div class="facts__row">
+                <dt>{{ C.customer }}</dt>
+                <dd>
+                  <strong>{{ b.name }}</strong><br />
+                  <a [href]="'mailto:' + b.email">{{ b.email }}</a>
+                  @if (b.phone) {
+                    · <a class="u-mono" [href]="'tel:' + b.phone.replace(' ', '')">{{ b.phone }}</a>
+                  }
+                </dd>
+              </div>
+              <div class="facts__row"><dt>{{ C.service }}</dt><dd>{{ serviceName(b.service) }}</dd></div>
+              <div class="facts__row"><dt>{{ C.bikeType }}</dt><dd>{{ bikeType(b.bike_type) }}</dd></div>
+              <div class="facts__row"><dt>{{ C.dropOff }}</dt><dd>{{ date(b.preferred_date) }}, {{ b.slot }}</dd></div>
+              <div class="facts__row"><dt>{{ C.received }}</dt><dd class="u-mono">{{ stamp(b.created_at) }}</dd></div>
+            </dl>
+
+            <div class="detail__message">
+              <h3 class="u-label">{{ C.message }}</h3>
+              <p>{{ b.message }}</p>
+            </div>
+
+            <div class="detail__actions">
+              <h3 class="u-label">{{ C.moveTo }}</h3>
+              @if (next().length) {
+                <div class="cluster">
+                  @for (s of next(); track s) {
+                    <button type="button" class="btn btn--sm"
+                      [class]="s === 'cancelled' ? 'btn btn--sm btn--ghost detail__cancel' : 'btn btn--sm btn--primary'"
+                      [disabled]="saving()" (click)="changeStatus(s)">
+                      {{ labels[s] }} @if (s !== 'cancelled') { <span aria-hidden="true">→</span> }
+                    </button>
+                  }
+                </div>
+              } @else {
+                <p class="u-muted">{{ C.finalStatus }}</p>
+              }
+            </div>
+
+            <div class="field detail__note">
+              <label class="field__label" for="detail-note">{{ C.noteLabel }}</label>
+              <p class="field__hint" id="detail-note-hint">{{ C.noteHint }}</p>
+              <textarea id="detail-note" class="textarea" rows="3" [attr.maxlength]="noteMax" [value]="noteDraft()"
+                (input)="onNoteInput($event)" aria-describedby="detail-note-hint detail-note-count"></textarea>
+              <div class="detail__note-row">
+                <span class="u-mono u-muted" id="detail-note-count">{{ noteCounter() }}</span>
+                <button type="button" class="btn btn--secondary btn--sm" [disabled]="saving() || !noteChanged()"
+                  (click)="saveNote()">
+                  {{ saving() ? C.saving : C.saveNote }}
+                </button>
+              </div>
+            </div>
+
+            <p class="detail__feedback" aria-live="polite">
+              @if (actionMessage(); as m) { <span class="detail__ok">{{ m }}</span> }
+            </p>
+            @if (actionError(); as e) {
+              <p class="field__error" role="alert"><span>{{ e }}</span></p>
+            }
+          </article>
+        } @else {
+          <div class="detail detail--empty">
+            <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="12" y="8" width="40" height="50" rx="3" />
+              <path d="M24 8v6h16V8M20 26h24M20 34h24M20 42h14" />
+            </svg>
+            <p class="u-muted">{{ C.select }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,62 @@
+<section class="head u-grid-bg" aria-labelledby="bikes-title">
+  <div class="container head__grid">
+    <div class="head__copy">
+      <p class="u-label">{{ c.eyebrow }}</p>
+      <h1 id="bikes-title" class="dim-rule">{{ c.title }}</h1>
+      <p class="u-lead">{{ c.intro }}</p>
+    </div>
+    <ul class="promise" role="list">
+      @for (p of c.promise; track p.id) {
+        <li class="promise__item">
+          <svg class="promise__icon" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            @switch (p.id) {
+              @case ('checked') {
+                <path d="M20 5a6 6 0 0 0-5.6 8L5.5 21.9a2.6 2.6 0 0 0 3.7 3.7L18 16.6A6 6 0 0 0 26.6 11l-3.9 3.9-3.4-.9-.9-3.4L22.3 6.7A6 6 0 0 0 20 5z" />
+              }
+              @case ('warranty') {
+                <path d="M16 3l10 4v8c0 7-4.5 11.5-10 14C10.5 26.5 6 22 6 15V7z" />
+                <path d="M11.5 16l3 3 6-6.5" />
+              }
+              @case ('service') {
+                <rect x="5" y="7" width="22" height="20" rx="2" />
+                <path d="M5 13h22M11 4v6M21 4v6M11 19h4M11 23h8" />
+              }
+            }
+          </svg>
+          <span class="promise__text">
+            <strong>{{ p.title }}</strong>
+            <span class="u-muted">{{ p.text }}</span>
+          </span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section list" aria-labelledby="bikes-list-title">
+  <div class="container">
+    <div class="list__head">
+      <h2 id="bikes-list-title" class="dim-rule">{{ c.listTitle }}</h2>
+      <p class="u-mono u-muted list__count">{{ countText() }}</p>
+    </div>
+    <ul class="list__grid" role="list">
+      @for (bike of bikes(); track bike.id; let i = $index) {
+        <li><app-bike-card [bike]="bike" [index]="i + 1" /></li>
+      }
+    </ul>
+
+    <hr class="chain" />
+
+    <aside class="shop-note" aria-label="Buying a refurbished bike">
+      <svg class="shop-note__icon" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor"
+        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M5 16l3-9h24l3 9" />
+        <path d="M5 16c0 2.5 2 4 4 4s4-1.5 4-4c0 2.5 2 4 4 4s4-1.5 4-4c0 2.5 2 4 4 4s4-1.5 4-4c0 2.5 2 4 4 4" />
+        <path d="M8 20v14h24V20M17 34v-8h6v8" />
+      </svg>
+      <p class="shop-note__text">{{ c.note }}</p>
+      <app-cta-button link="/visit" [label]="c.noteLink" variant="ghost" [arrow]="true" />
+    </aside>
+  </div>
+</section>

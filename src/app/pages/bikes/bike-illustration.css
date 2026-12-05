@@ -1,0 +1,26 @@
+app-bike-illustration { display: block; }
+.bk { width: 100%; height: auto; overflow: visible; }
+.bk-frame { stroke-width: 4; }
+.bk-parts { color: var(--c-text); stroke-width: 2; }
+.bk-spokes { stroke-width: 0.9; opacity: 0.55; }
+.bk-chain { stroke-width: 2; stroke-dasharray: 2 4; }
+.bk-ring { fill: var(--c-sunken); }
+.bk-detail { stroke-width: 1.5; }
+.bk-bag { stroke-width: 1.5; stroke-dasharray: 4 3; fill: var(--c-surface); }
+.bk-overlay { color: var(--c-line); stroke-width: 1; }
+.bk-centre { stroke-dasharray: 10 4 2 4; opacity: 0.6; }
+.bk-ground { opacity: 0.35; }
+.bk-text {
+  fill: currentColor;
+  stroke: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.bk-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: rotate var(--dur-slow) var(--ease-out);
+}
+.bike:hover .bk-spin,
+.bike:focus-within .bk-spin { rotate: 90deg; }

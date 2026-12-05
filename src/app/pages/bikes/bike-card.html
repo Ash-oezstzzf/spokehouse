@@ -1,0 +1,53 @@
+<article class="bike" [class.bike--reserved]="!available()" [attr.id]="bike().id" [attr.aria-labelledby]="headingId()">
+  <div class="bike__figure u-grid-bg">
+    <span class="bike__tag">{{ c.tag }}</span>
+    <span class="u-label bike__dwg" aria-hidden="true">{{ drawing() }}</span>
+    <app-bike-illustration
+      class="bike__art"
+      [style.color]="bike().illustration.frameColor"
+      [variant]="bike().illustration.style"
+      [wheelLabel]="bike().wheelSize"
+      [sizeLabel]="bike().frameSize"
+    />
+    @if (!available()) {
+      <span class="bike__stamp" aria-hidden="true">{{ c.status.reserved }}</span>
+    }
+  </div>
+
+  <div class="bike__body">
+    <div class="bike__head">
+      <p class="u-label">{{ bike().type }}</p>
+      <h3 class="bike__name" [id]="headingId()">{{ bike().name }}</h3>
+      <p class="badge" [class.badge--open]="available()" [class.badge--closed]="!available()">
+        <span class="visually-hidden">{{ c.statusLabel }}</span>
+        {{ available() ? c.status.available : c.status.reserved }}
+      </p>
+    </div>
+
+    <p class="bike__desc">{{ bike().description }}</p>
+
+    <dl class="spec">
+      @for (row of specs(); track row.label) {
+        <div class="spec__row">
+          <dt>{{ row.label }}</dt>
+          <dd>{{ row.value }}</dd>
+        </div>
+      }
+    </dl>
+
+    <div class="bike__foot">
+      <p class="bike__price">
+        <span class="visually-hidden">{{ c.priceLabel }}: </span>
+        <span class="u-price">{{ price() }}</span>
+      </p>
+      <app-cta-button
+        link="/booking"
+        [queryParams]="cta().queryParams"
+        [label]="cta().label"
+        [variant]="available() ? 'primary' : 'secondary'"
+        [ariaLabel]="cta().label + ': ' + bike().name"
+        [block]="true"
+      />
+    </div>
+  </div>
+</article>

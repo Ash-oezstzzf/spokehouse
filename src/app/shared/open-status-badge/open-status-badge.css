@@ -1,0 +1,7 @@
+:host { display: inline-block; max-width: 100%; }
+.badge { white-space: normal; }
+/* Closing soon: still open (filled circle), with a half-filled ring as an extra shape cue. */
+.badge--soon::before {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  border: 1.5px solid currentColor;
+}

@@ -1,0 +1,42 @@
+<footer class="site-footer u-grid-bg">
+  <hr class="chain site-footer__chain" aria-hidden="true" />
+  <div class="container site-footer__grid">
+    <section class="stack site-footer__col" aria-labelledby="footer-address">
+      <h2 id="footer-address" class="u-label">{{ t.addressTitle }}</h2>
+      <address>
+        <strong>{{ business.name }}</strong><br />
+        {{ business.street }}<br />
+        {{ business.town }}
+      </address>
+      <a routerLink="/visit" class="btn btn--ghost site-footer__more">{{ t.visitLink }}</a>
+    </section>
+
+    <section class="stack site-footer__col" aria-labelledby="footer-hours">
+      <h2 id="footer-hours" class="u-label">{{ t.hoursTitle }}</h2>
+      <app-hours-table [compact]="true" [hideCaption]="true" [caption]="t.hoursTitle" />
+    </section>
+
+    <section class="stack site-footer__col" aria-labelledby="footer-contact">
+      <h2 id="footer-contact" class="u-label">{{ t.contactTitle }}</h2>
+      <ul class="stack site-footer__contact" role="list">
+        <li>
+          <span class="visually-hidden">Phone: </span>
+          <a class="u-mono" [href]="business.phoneHref">{{ t.phone }}</a>
+        </li>
+        <li>
+          <span class="visually-hidden">Email: </span>
+          <a [href]="business.emailHref">{{ t.email }}</a>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="container site-footer__legal">
+    <p class="site-footer__disclaimer"><strong>{{ t.disclaimer }}</strong></p>
+    <p>{{ t.privacy }}</p>
+    <p>{{ t.copy }}</p>
+    @if (showStaffLink) {
+      <p><a routerLink="/staff" class="site-footer__staff">Staff</a></p>
+    }
+  </div>
+</footer>

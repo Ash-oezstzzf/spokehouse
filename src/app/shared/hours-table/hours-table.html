@@ -1,0 +1,24 @@
+<table class="table hours" [class.hours--compact]="compact()">
+  <caption [class.visually-hidden]="hideCaption()">{{ caption() }}</caption>
+  @if (!compact()) {
+    <thead>
+      <tr>
+        <th scope="col">{{ t.dayHeader }}</th>
+        <th scope="col" class="num">{{ t.hoursHeader }}</th>
+      </tr>
+    </thead>
+  }
+  <tbody>
+    @for (row of rows(); track row.day) {
+      <tr [class.is-today]="row.isToday" [attr.data-day]="row.day">
+        <th scope="row">
+          {{ row.name }}
+          @if (row.isToday) {
+            <span class="hours__today">({{ t.today }})</span>
+          }
+        </th>
+        <td class="num" [class.hours__closed]="row.closed">{{ row.hours }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

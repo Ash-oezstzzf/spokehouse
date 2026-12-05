@@ -1,0 +1,195 @@
+<!-- Page header -->
+<header class="hero u-grid-bg">
+  <div class="container hero__inner">
+    <div class="stack hero__copy">
+      <p class="u-label">{{ c.label }}</p>
+      <h1 class="dim-rule">{{ c.title }}</h1>
+      <p class="u-lead">{{ c.intro }}</p>
+      <app-open-status-badge />
+      <div class="cluster hero__ctas">
+        <app-cta-button [link]="business.phoneHref" [label]="c.callUs" [ariaLabel]="c.callUsAria" />
+        <app-cta-button link="/visit" fragment="directions" [label]="c.directionsLink" variant="secondary" [arrow]="true" />
+      </div>
+    </div>
+
+    <aside class="ticket" [attr.aria-label]="c.facts.label">
+      <p class="u-label ticket__tag" aria-hidden="true">{{ c.facts.label }}</p>
+      <dl class="ticket__list">
+        @for (f of c.facts.items; track f.term) {
+          <div class="ticket__row">
+            <dt>{{ f.term }}</dt>
+            <dd class="u-mono">{{ f.value }}</dd>
+          </div>
+        }
+      </dl>
+      <svg class="ticket__wheel" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="14" />
+        <circle cx="16" cy="16" r="3" />
+        <path d="M16 13V2M16 19v11M13 16H2M19 16h11M13.9 13.9 6.1 6.1M18.1 18.1l7.8 7.8M18.1 13.9l7.8-7.8M13.9 18.1l-7.8 7.8" />
+      </svg>
+    </aside>
+  </div>
+</header>
+
+<!-- Story + team -->
+<section class="section" aria-labelledby="story-title">
+  <div class="container split">
+    <div class="stack">
+      <p class="u-label">{{ c.story.label }}</p>
+      <h2 id="story-title" class="dim-rule">{{ c.story.title }}</h2>
+      <div class="u-prose story">
+        <p class="u-lead">{{ c.story.p1 }}</p>
+        <p>{{ c.story.p2 }}</p>
+      </div>
+    </div>
+
+    <div class="stack team">
+      <h3 class="u-label team__title">{{ c.story.teamTitle }}</h3>
+      <ul class="team__list" role="list">
+        @for (m of c.story.team; track m.name) {
+          <li class="card team__card">
+            <span class="avatar u-mono" aria-hidden="true">{{ m.initials }}</span>
+            <div>
+              <p class="team__name">{{ m.name }}</p>
+              <p class="u-muted team__role">{{ m.role }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="container" aria-hidden="true"><hr class="chain divider" /></div>
+
+<!-- Address & contact + opening hours -->
+<section class="section section--tight">
+  <div class="container info">
+    <article class="card info__card" aria-labelledby="contact-title">
+      <p class="u-label">{{ c.contact.label }}</p>
+      <h2 id="contact-title" class="info__title">{{ c.contact.title }}</h2>
+      <address class="address">
+        <span class="address__name">{{ business.name }}</span>
+        <span>{{ business.street }}</span>
+        <span>{{ business.town }}</span>
+        <hr class="card__rule" />
+        <span class="address__row">
+          <span class="u-label address__term">{{ c.contact.phoneLabel }}</span>
+          <a class="u-mono address__link" [href]="business.phoneHref">{{ business.phone }}</a>
+        </span>
+        <span class="address__row">
+          <span class="u-label address__term">{{ c.contact.emailLabel }}</span>
+          <a class="u-mono address__link" [href]="business.emailHref">{{ business.email }}</a>
+        </span>
+      </address>
+      <div class="cluster info__ctas">
+        <app-cta-button [link]="business.phoneHref" [label]="c.callUs" [ariaLabel]="c.callUsAria" />
+        <app-cta-button [link]="business.emailHref" [label]="c.contact.emailButton" variant="secondary" />
+      </div>
+    </article>
+
+    <article class="card info__card" aria-labelledby="hours-title">
+      <p class="u-label">{{ c.hours.label }}</p>
+      <div class="info__head">
+        <h2 id="hours-title" class="info__title">{{ c.hours.title }}</h2>
+        <app-open-status-badge />
+      </div>
+      <app-hours-table [caption]="c.hours.title" [hideCaption]="true" />
+      <p class="u-muted info__note">{{ c.hours.holidays }}</p>
+    </article>
+  </div>
+</section>
+
+<!-- Getting here -->
+<section id="directions" class="section directions-section" aria-labelledby="directions-title">
+  <div class="container">
+    <div class="stack directions__head">
+      <p class="u-label">{{ c.directions.label }}</p>
+      <h2 id="directions-title" class="dim-rule">{{ c.directions.title }}</h2>
+    </div>
+
+    <div class="directions">
+      <app-area-map
+        class="directions__map"
+        [label]="c.map.label"
+        [keyTitle]="c.map.keyTitle"
+        [keyItems]="c.map.key"
+        [walkLabel]="c.map.walk"
+        [scaleLabel]="c.map.scale"
+      />
+
+      <div class="stack directions__side">
+        <ul class="modes" role="list">
+          @for (d of c.directions.items; track d.mode) {
+            <li class="mode">
+              <span class="mode__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  @switch (d.mode) {
+                    @case ('bus') {
+                      <rect x="6" y="4" width="20" height="21" rx="3" />
+                      <path d="M6 15h20M6 9h20M10 25v3M22 25v3" />
+                      <circle cx="11" cy="20" r="1.5" />
+                      <circle cx="21" cy="20" r="1.5" />
+                    }
+                    @case ('train') {
+                      <rect x="8" y="3" width="16" height="20" rx="4" />
+                      <path d="M8 13h16M12 27l-3 3M20 27l3 3M11 27h10" />
+                      <circle cx="12.5" cy="18" r="1.3" />
+                      <circle cx="19.5" cy="18" r="1.3" />
+                    }
+                    @case ('bike') {
+                      <circle cx="8" cy="21" r="6" />
+                      <circle cx="24" cy="21" r="6" />
+                      <path d="M8 21l5-9h9l2 9M13 12l3 9h-8M16 21l6-9M11 9h4M21 8h3" />
+                    }
+                    @case ('car') {
+                      <path d="M4 22v-5l3-7h18l3 7v5z" />
+                      <path d="M4 17h24" />
+                      <circle cx="10" cy="22" r="3" />
+                      <circle cx="22" cy="22" r="3" />
+                    }
+                  }
+                </svg>
+              </span>
+              <div>
+                <h3 class="mode__label">{{ d.label }}</h3>
+                <p class="mode__text">{{ d.text }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+
+        <p class="fictional u-muted">
+          <span class="u-label fictional__tag">Note</span>
+          {{ c.directions.fictional }}
+        </p>
+
+        <div class="card access" role="group" aria-labelledby="access-title">
+          <p class="u-label">{{ c.access.label }}</p>
+          <h2 id="access-title" class="access__title">{{ c.access.title }}</h2>
+          <p>{{ c.access.text }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" aria-labelledby="faq-title">
+  <div class="container container--narrow">
+    <div class="stack faq-section__head">
+      <p class="u-label">{{ c.faq.label }}</p>
+      <h2 id="faq-title" class="dim-rule">{{ c.faq.title }}</h2>
+    </div>
+    <div class="faq-list">
+      @for (q of faq; track q.id) {
+        <details class="faq" [id]="'faq-' + q.id">
+          <summary>{{ q.question }}</summary>
+          <div class="faq__body"><p>{{ q.answer }}</p></div>
+        </details>
+      }
+    </div>
+  </div>
+</section>
+
+<app-cta-band />

@@ -1,0 +1,103 @@
+:host { display: block; }
+
+.map { margin: 0; display: grid; gap: var(--sp-5); }
+
+.map__panel {
+  background-color: var(--c-sunken);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-3);
+  color: var(--c-line);
+}
+.map__svg { width: 100%; height: auto; overflow: visible; }
+
+/* Shared SVG defaults */
+.map__svg :is(path, line, rect, circle) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.map__svg text {
+  font-family: var(--font-mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.map__rail line { stroke: currentColor; stroke-width: 1.5; }
+.map__blocks rect { stroke: currentColor; stroke-width: 1; stroke-opacity: 0.4; stroke-dasharray: 4 3; }
+
+.map__water { stroke: currentColor; stroke-opacity: 0.2; stroke-width: 22; stroke-linecap: butt; }
+.map__water-line { stroke: currentColor; stroke-width: 1; stroke-dasharray: 10 6; }
+.map__towpath { stroke: currentColor; stroke-width: 1.25; stroke-dasharray: 2 5; }
+
+.map__road-edge path { stroke: var(--c-border); stroke-width: 26; stroke-linecap: butt; }
+.map__road path { stroke: var(--c-surface); stroke-width: 23; stroke-linecap: butt; }
+.map__bridge path { stroke: var(--c-text); stroke-width: 3; }
+
+.map__street { fill: var(--c-muted); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; }
+.map__note { fill: currentColor; font-size: 11px; letter-spacing: 0.1em; }
+.map__note--water { font-style: italic; letter-spacing: 0.04em; font-size: 12px; }
+
+.map__station { stroke: currentColor; stroke-width: 2; fill: var(--c-surface); }
+.map__stop { stroke: var(--c-text); stroke-width: 2; fill: var(--c-surface); }
+.map__bays rect { stroke: currentColor; stroke-width: 1.25; stroke-dasharray: 3 2; }
+.map__yard { stroke: currentColor; stroke-width: 1.25; stroke-dasharray: 5 3; }
+.map__shop { stroke: var(--c-accent); stroke-width: 3; fill: var(--c-surface); }
+.map__shop-door path { stroke: var(--c-accent); stroke-width: 5; }
+.map__svg .map__shop-name { fill: var(--c-text); font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-anchor: start; }
+
+.map__route { stroke: var(--c-accent); stroke-width: 3.5; stroke-dasharray: 0.1 8; }
+.map__walk rect { fill: var(--c-surface); stroke: var(--c-accent); stroke-width: 1.25; }
+.map__walk text { fill: var(--c-accent); font-size: 11px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.08em; }
+
+.map__compass circle { stroke: currentColor; stroke-width: 1.25; }
+.map__compass-needle { fill: currentColor; stroke: currentColor; stroke-width: 1; }
+.map__compass text { fill: currentColor; font-size: 13px; font-weight: 700; }
+
+.map__scale path { stroke: var(--c-text); stroke-width: 1.5; }
+.map__svg .map__scale text { fill: var(--c-text); font-size: 12px; text-anchor: start; }
+
+.map__marker circle { fill: var(--c-line); stroke: var(--c-surface); stroke-width: 2.5; }
+.map__marker text { fill: var(--c-surface); font-size: 15px; font-weight: 800; }
+.map__marker--shop circle { fill: var(--c-accent); }
+.map__marker--shop text { fill: var(--c-on-accent); }
+
+/* Phones: the drawing scales down, so enlarge the labels a little. */
+@media (max-width: 40rem) {
+  .map__panel { padding: var(--sp-2); }
+  .map__street { font-size: 15px; }
+  .map__note, .map__walk text, .map__svg .map__scale text { font-size: 14px; }
+  .map__svg .map__shop-name { font-size: 16px; }
+  .map__marker text { font-size: 18px; }
+  .map__marker circle { r: 17; }
+}
+
+/* Key: the text description of the map */
+.map__key-title { margin-bottom: var(--sp-3); }
+.map__key-list { margin: 0; display: grid; gap: var(--sp-3); }
+.map__key-item { display: flex; gap: var(--sp-3); align-items: baseline; font-size: var(--fs-sm); }
+.map__key-n {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--c-line);
+  color: var(--c-surface);
+  font-weight: 800;
+  font-size: var(--fs-xs);
+  translate: 0 -0.1em;
+}
+.map__key-n--shop { background: var(--c-accent); color: var(--c-on-accent); }
+
+@media (forced-colors: active) {
+  .map__panel { forced-color-adjust: none; background: Canvas; color: CanvasText; }
+  .map__svg text { fill: CanvasText; }
+  .map__marker circle, .map__marker--shop circle { fill: Canvas; stroke: CanvasText; }
+  .map__road path { stroke: Canvas; }
+  .map__road-edge path, .map__shop, .map__shop-door path, .map__route, .map__walk rect,
+  .map__bridge path, .map__stop, .map__scale path { stroke: CanvasText; }
+  .map__key-n, .map__key-n--shop { border: 1px solid CanvasText; }
+}

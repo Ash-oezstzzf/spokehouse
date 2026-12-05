@@ -1,0 +1,41 @@
+<section class="nf u-grid-bg" aria-labelledby="nf-title">
+  <div class="container nf__grid">
+    <div class="stack nf__copy">
+      <p class="u-label">{{ c.label }}</p>
+      <h1 id="nf-title" class="nf__title">{{ c.title }}</h1>
+      <p class="u-lead">{{ c.text }}</p>
+      <div class="cluster nf__links">
+        <app-cta-button link="/" [label]="c.home" [arrow]="true" />
+        <app-cta-button link="/services" [label]="c.services" variant="secondary" />
+      </div>
+    </div>
+
+    <svg class="nf__art" viewBox="0 0 320 244" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <!-- chainring -->
+      <g class="nf__ring" stroke-width="2">
+        <circle cx="110" cy="110" r="62" />
+        <circle cx="110" cy="110" r="50" stroke-width="1" stroke-dasharray="3 5" />
+        <circle cx="110" cy="110" r="12" />
+        <path d="M110 98V60M120 116l33 19M100 116l-33 19" stroke-width="1.5" />
+      </g>
+      <!-- crank arm -->
+      <path class="nf__crank" d="M110 110L150 180M138 182h26" stroke-width="3" />
+      <!-- chain hanging loose off the ring -->
+      <g class="nf__chain" stroke-width="2.5" stroke-dasharray="2 5">
+        <path d="M110 48C170 46 230 60 262 96" />
+        <path d="M60 148C70 200 140 222 200 214C240 208 262 186 268 160" />
+      </g>
+      <!-- broken link -->
+      <g class="nf__link" stroke-width="2">
+        <rect x="256" y="104" width="22" height="12" rx="6" transform="rotate(62 267 110)" />
+        <rect x="262" y="134" width="22" height="12" rx="6" transform="rotate(118 273 140)" />
+      </g>
+      <!-- dimension overlay -->
+      <g class="nf__dims" stroke-width="1">
+        <path d="M48 234H172M48 228V240M172 228V240" />
+      </g>
+      <text class="nf__text" x="4" y="12" fill="currentColor" stroke="none">FIG. 404</text>
+    </svg>
+  </div>
+</section>

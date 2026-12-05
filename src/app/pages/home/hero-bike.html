@@ -1,0 +1,72 @@
+<svg
+  class="bike"
+  viewBox="0 0 640 380"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <!-- construction lines -->
+  <g class="bike__construct" stroke-width="1" stroke-dasharray="6 5">
+    <path d="M24 250H276M364 250H616M150 124V376M490 124V376" />
+  </g>
+
+  <!-- rear wheel -->
+  <g class="bike__wheel">
+    <circle class="bike__tyre" cx="150" cy="250" r="110" stroke-width="2" />
+    <circle cx="150" cy="250" r="102" stroke-width="1" />
+    <g class="bike__spokes" stroke-width="1">
+      @for (s of rearSpokes; track $index) {
+        <line [attr.x1]="s.x1" [attr.y1]="s.y1" [attr.x2]="s.x2" [attr.y2]="s.y2" />
+      }
+    </g>
+    <circle cx="150" cy="250" r="8" stroke-width="2" />
+  </g>
+
+  <!-- front wheel (spins once on load) -->
+  <g class="bike__wheel">
+    <circle class="bike__tyre" cx="490" cy="250" r="110" stroke-width="2" />
+    <circle cx="490" cy="250" r="102" stroke-width="1" />
+    <g class="bike__spokes bike__spin" stroke-width="1">
+      @for (s of frontSpokes; track $index) {
+        <line [attr.x1]="s.x1" [attr.y1]="s.y1" [attr.x2]="s.x2" [attr.y2]="s.y2" />
+      }
+    </g>
+    <circle cx="490" cy="250" r="8" stroke-width="2" />
+  </g>
+
+  <!-- chain -->
+  <g class="bike__chain" stroke-width="2" stroke-dasharray="2 4">
+    <path d="M150 236L300 238M150 264L300 282" />
+  </g>
+  <circle class="bike__frame" cx="150" cy="250" r="14" stroke-width="2" />
+
+  <!-- frame -->
+  <g class="bike__frame" stroke-width="3">
+    <path d="M150 250L300 260L440 130L270 120L300 260" />
+    <path d="M270 120L150 250" />
+    <path d="M440 130L490 250" />
+    <path d="M270 120L258 85" />
+    <path d="M230 85H290" stroke-width="4" />
+    <path d="M440 130L450 100Q480 95 470 120" />
+  </g>
+
+  <!-- crank -->
+  <g class="bike__crank" stroke-width="2.5">
+    <circle cx="300" cy="260" r="22" />
+    <path d="M300 260L318 290M306 290H330" />
+  </g>
+
+  <!-- dimension overlay -->
+  <g class="bike__dims" stroke-width="1">
+    <path d="M150 372H282M358 372H490M150 364V380M490 364V380" />
+    <path d="M72 172L44 132H18" />
+    <circle cx="72" cy="172" r="2.5" fill="currentColor" />
+  </g>
+  <g class="bike__text" fill="currentColor" stroke="none">
+    <text x="320" y="376" text-anchor="middle">1080 mm</text>
+    <text x="18" y="126">Ø 622</text>
+  </g>
+</svg>

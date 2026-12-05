@@ -1,0 +1,9 @@
+<span
+  class="badge"
+  [class.badge--open]="isOpen()"
+  [class.badge--closed]="!isOpen()"
+  [class.badge--soon]="status().state === 'closing-soon'"
+  [attr.role]="live() ? 'status' : null"
+  [attr.data-state]="status().state"
+  >{{ text() }}</span
+>

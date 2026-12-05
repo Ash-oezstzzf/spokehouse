@@ -1,0 +1,66 @@
+:host { display: block; }
+
+.head {
+  padding-block: clamp(var(--sp-6), 5vw, var(--sp-8));
+  border-bottom: 1px solid var(--c-border-subtle);
+}
+.head__grid { display: grid; gap: var(--sp-6); align-items: end; }
+.head__copy { display: flex; flex-direction: column; gap: var(--sp-4); }
+.head__copy h1 { margin-bottom: var(--sp-2); }
+
+.promise {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+}
+.promise__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+}
+.promise__item + .promise__item { border-top: 1px dashed var(--c-border-subtle); }
+.promise__icon { color: var(--c-line); }
+.promise__text { display: flex; flex-direction: column; line-height: 1.35; }
+.promise__text .u-muted { font-size: var(--fs-sm); }
+
+@media (min-width: 60rem) {
+  .head__grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--sp-8); }
+}
+
+.list__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-5);
+  margin-bottom: var(--sp-6);
+}
+.list__count { font-size: var(--fs-sm); }
+.list__grid {
+  display: grid;
+  gap: var(--sp-6) var(--sp-5);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  margin: 0;
+}
+
+.shop-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-3) var(--sp-4);
+  padding: var(--sp-5);
+  border: 1px dashed var(--c-border);
+  border-radius: var(--r-lg);
+}
+.shop-note__icon { color: var(--c-line); }
+.shop-note__text { font-weight: 600; max-width: var(--measure); }
+.shop-note app-cta-button { grid-column: 1 / -1; justify-self: start; margin-left: calc(var(--sp-3) * -1); }
+@media (min-width: 48rem) {
+  .shop-note { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .shop-note app-cta-button { grid-column: auto; margin-left: 0; }
+}

@@ -1,0 +1,53 @@
+<svg class="bk" viewBox="0 0 400 276" fill="none" stroke="currentColor" stroke-linecap="round"
+  stroke-linejoin="round" aria-hidden="true" focusable="false" [attr.data-variant]="variant()">
+  <g class="bk-overlay">
+    <path class="bk-centre" [attr.d]="overlay().centre" />
+    <path class="bk-ground" [attr.d]="overlay().ground" />
+    <path [attr.d]="overlay().dim" />
+    <path [attr.d]="overlay().leader" />
+    @if (sizeLabel()) {
+      <text class="bk-text" text-anchor="middle" [attr.x]="overlay().dimText.x" [attr.y]="overlay().dimText.y">{{ sizeLabel() }}</text>
+    }
+    @if (wheelLabel()) {
+      <text class="bk-text" text-anchor="middle" [attr.x]="overlay().leaderText.x" [attr.y]="overlay().leaderText.y">Ø {{ wheelLabel() }}</text>
+    }
+  </g>
+
+  <g class="bk-parts">
+    <g class="bk-wheel">
+      <path class="bk-spokes" [attr.d]="wheels().rear.spokes" />
+      <path class="bk-tyre" [attr.d]="wheels().rear.tyre" [attr.stroke-width]="g().tyre" />
+      <path [attr.d]="wheels().rear.rim" />
+      <path [attr.d]="wheels().rear.hub" />
+    </g>
+    <g class="bk-wheel bk-wheel--front">
+      <path class="bk-spokes bk-spin" [attr.d]="wheels().front.spokes" />
+      <path class="bk-tyre" [attr.d]="wheels().front.tyre" [attr.stroke-width]="g().tyre" />
+      <path [attr.d]="wheels().front.rim" />
+      <path [attr.d]="wheels().front.hub" />
+    </g>
+    <path class="bk-chain" [attr.d]="drivetrain().chainTop + drivetrain().chainBottom" />
+    <path [attr.d]="drivetrain().cog" />
+    <path [attr.d]="seatpost()" />
+    <path [attr.d]="g().bars" />
+    @for (x of extras(); track $index) {
+      @if (x.kind !== 'frame') {
+        <path [attr.class]="'bk-' + x.kind" [attr.d]="x.d" />
+      }
+    }
+  </g>
+
+  <g class="bk-frame">
+    <path [attr.d]="frame()" />
+    @for (x of extras(); track $index) {
+      @if (x.kind === 'frame') {
+        <path [attr.d]="x.d" />
+      }
+    }
+  </g>
+
+  <g class="bk-parts">
+    <path class="bk-ring" [attr.d]="drivetrain().ring" />
+    <path [attr.d]="drivetrain().crank" />
+  </g>
+</svg>

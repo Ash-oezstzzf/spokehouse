@@ -1,0 +1,9 @@
+<section class="cta-band u-grid-bg" [attr.aria-labelledby]="headingId">
+  <div class="container cta-band__inner">
+    <div class="stack cta-band__copy">
+      <h2 class="dim-rule" [id]="headingId">{{ title() }}</h2>
+      <p class="u-lead">{{ text() }}</p>
+    </div>
+    <app-cta-button link="/booking" [label]="label()" [queryParams]="queryParams()" [arrow]="true" />
+  </div>
+</section>

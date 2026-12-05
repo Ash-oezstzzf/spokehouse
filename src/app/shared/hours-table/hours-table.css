@@ -1,0 +1,8 @@
+:host { display: block; max-width: 28rem; }
+.hours th, .hours td { padding-inline: var(--sp-2); }
+.hours--compact th, .hours--compact td { padding-block: var(--sp-1); }
+.hours--compact caption { font-family: var(--font-mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-line); font-weight: 400; }
+.hours__closed { color: var(--c-muted); }
+.is-today th, .is-today td { font-weight: 700; }
+.is-today th { box-shadow: inset 3px 0 0 var(--c-accent); }
+.hours__today { font-weight: 400; color: var(--c-muted); font-size: var(--fs-xs); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
