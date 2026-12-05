@@ -11,10 +11,9 @@
  *   },
  * Never put the secret / service_role key or the database password here.
  */
-export interface SupabaseConfig {
-  url: string;
-  publishableKey: string;
-}
+import type { SupabaseConfig } from './supabase-config';
+
+export type { SupabaseConfig };
 
 export const environment: { supabase: SupabaseConfig | null } = {
   supabase: null,

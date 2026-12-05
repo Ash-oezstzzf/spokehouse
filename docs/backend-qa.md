@@ -89,3 +89,12 @@ No other defects were found. Both files ran unchanged otherwise.
 - **Time zone edge cases.** Dates are computed from today in Europe/London. Behaviour right around midnight, or across a DST change, was not tested.
 - **Postgres version.** The tests ran on PG 18. Supabase runs 15 or 17. Every function used (`sha256`, `gen_random_uuid`, `hashtextextended`) exists from PG 13 on, but the real run is the proof.
 - **Auth settings** (email confirmation, password length, redirect URLs, email limits). These are dashboard configuration, not SQL.
+
+## Live project check (5 Dec 2026)
+
+Run against the real Supabase project after both migrations:
+
+- `supabase/tests/rls_test.sql` (psql `\set` / `\echo` lines commented out) passed in the SQL editor: a marker `select` after the final `rollback` returned its row, which only happens if no assertion raised. Afterwards bookings, booking_events, auth.users and staff were all 0 and the `qa` schema was gone, so the rollback left nothing behind.
+- Data API with the publishable key: `POST /rpc/is_staff` → 404 (the `private` schema is not exposed); `GET /bookings` → 401 permission denied; `GET /bikes` → 200 with the 5 seeded bikes; `POST /rpc/current_user_is_staff` as anon → 401; `get_booking_by_token` with an unknown token → `null`.
+- Security Advisor: 0 errors. The 5 warnings say that `create_booking`, `get_booking_by_token` and `claim_my_bookings` are SECURITY DEFINER functions callable by `anon` / `authenticated`. That is intended: they are the public API, and each validates its input, applies the rate limits or needs a signed-in user, and returns only the caller's own data.
+- Auth: sign-ups off (staff accounts are added in the dashboard), anonymous sign-ins off, email confirmation on, minimum password length 10, Site URL and redirect URLs set to the GitHub Pages site and `http://localhost:4340`.

@@ -43,9 +43,11 @@ npm run build:pages  # GitHub Pages build: base href /spokehouse/ plus 404.html 
 
 ## Backend (Supabase)
 
-The site runs in **demo mode** until a Supabase project is configured: `src/environments/environment.ts`
-has `supabase: null`, the booking form sends nothing, and `/track/...` and `/staff` show a
-"not connected" page. With `supabase: { url, publishableKey }` set:
+The live GitHub Pages site (`npm run build:pages`) uses the real Supabase project set in
+`src/environments/environment.pages.ts`. Local builds, unit tests and e2e tests use
+`src/environments/environment.ts`, which has `supabase: null`: **demo mode**, where the booking form
+sends nothing and `/track/...` and `/staff` show a "not connected" page. With
+`supabase: { url, publishableKey }` set:
 
 - the booking form stores requests through the `create_booking` RPC and shows a reference plus a
   secret tracking link (`/track/<token>`, status timeline from `get_booking_by_token`);
@@ -72,13 +74,14 @@ in `src/app/core/supabase/dev-mock-client.ts`. It is stripped from production bu
 4. Authentication → Providers: Email on, Confirm email on, Secure email change on, minimum password
    length 10; anonymous sign-ins off; no OAuth providers.
 5. Authentication → URL Configuration: Site URL `https://<github-user>.github.io/spokehouse/`;
-   redirect URLs `http://localhost:4200/**` and `https://<github-user>.github.io/spokehouse/**`.
+   redirect URLs `http://localhost:4340/**` and `https://<github-user>.github.io/spokehouse/**`.
+   Turn off "Allow new users to sign up" (only staff have accounts in v1; you add them yourself).
 6. Create the staff account: Authentication → Users → Add user (tick "Auto confirm user"), then in
    the SQL editor:
    `insert into public.staff (user_id, display_name) select id, 'Hannah Price' from auth.users where email = '<staff email>';`
    (Revoke later with `update public.staff set active = false where user_id = '...';`.)
 7. Project Settings → API Keys: copy the Project URL and the **publishable** key (`sb_publishable_...`)
-   into `src/environments/environment.ts`. Never use the secret / `service_role` key.
+   into `src/environments/environment.pages.ts`. Never use the secret / `service_role` key.
 8. A free project pauses after 7 days without traffic; the booking form then asks people to call or
    email. Restore it from the dashboard.
 
