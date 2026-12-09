@@ -6,3 +6,8 @@
 .is-today th, .is-today td { font-weight: 700; }
 .is-today th { box-shadow: inset 3px 0 0 var(--c-accent); }
 .hours__today { font-weight: 400; color: var(--c-muted); font-size: var(--fs-xs); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+/* On a phone zoomed to 200% the times may break after the dash instead of pushing the page sideways. */
+@media (max-width: 20rem) {
+  .hours .num { white-space: normal; }
+  .hours th, .hours td { padding-inline: var(--sp-1); }
+}

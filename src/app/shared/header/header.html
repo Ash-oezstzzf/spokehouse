@@ -53,10 +53,15 @@
           <path d="M3 5h14M3 10h14M3 15h14" />
         }
       </svg>
-      {{ menuOpen() ? t.nav.close : t.nav.menu }}
+      <span class="menu-toggle__label">{{ menuOpen() ? t.nav.close : t.nav.menu }}</span>
     </button>
 
-    <nav id="site-nav" class="site-nav" [class.is-open]="menuOpen()" [attr.aria-label]="t.nav.label">
+    <nav
+      id="site-nav"
+      class="site-nav"
+      [class.is-open]="menuOpen()"
+      [attr.aria-label]="t.nav.label"
+    >
       <div class="site-nav__status">
         <app-open-status-badge />
       </div>
@@ -72,7 +77,9 @@
               [class.site-nav__cta]="last"
               ><span class="site-nav__text"
                 ><span class="nav-extra">{{ item.before }}</span
-              ><span class="nav-short" [class.nav-short--cap]="!!item.before">{{ item.short }}</span
+                ><span class="nav-short" [class.nav-short--cap]="!!item.before">{{
+                  item.short
+                }}</span
                 ><span class="nav-extra">{{ item.after }}</span></span
               ></a
             >

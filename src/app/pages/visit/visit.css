@@ -58,13 +58,13 @@
 }
 
 /* ---------- Story + team ---------- */
-.split { display: grid; gap: var(--sp-7); align-items: start; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-7); align-items: start; }
 .story { margin-top: var(--sp-2); }
 .story .u-lead { color: var(--c-text); }
 
 .team { --stack-gap: var(--sp-4); }
 .team__title { margin: 0; }
-.team__list { margin: 0; display: grid; gap: var(--sp-4); }
+.team__list { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
 .team__card {
   flex-direction: row;
   align-items: center;
@@ -136,7 +136,7 @@
   border-block: 1px solid var(--c-border-subtle);
 }
 .directions__head { margin-bottom: var(--sp-6); }
-.directions { display: grid; gap: var(--sp-7); align-items: start; }
+.directions { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-7); align-items: start; }
 
 .modes { margin: 0; display: grid; gap: var(--sp-5); }
 .mode { display: flex; gap: var(--sp-4); align-items: flex-start; }
@@ -204,3 +204,7 @@
 
 /* The chain divider already separates story and contact: trim the doubled padding. */
 .section--tight { padding-top: var(--sp-6); }
+/* On a phone zoomed to 200% the avatar sits above the name instead of squeezing it off screen. */
+@media (max-width: 20rem) {
+  .team__card { flex-direction: column; align-items: flex-start; }
+}

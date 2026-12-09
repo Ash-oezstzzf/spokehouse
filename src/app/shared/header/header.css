@@ -124,3 +124,17 @@
 @keyframes menu-in {
   from { opacity: 0; translate: 0 -6px; }
 }
+
+/* Very narrow screens (a folded phone, or a phone zoomed to 200%): the brand and the menu button no
+   longer fit side by side, so the button shows only its icon. The word stays for screen readers. */
+@media (max-width: 20rem) {
+  .site-header__inner { flex-wrap: wrap; }
+  .menu-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

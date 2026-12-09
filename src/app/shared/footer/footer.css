@@ -21,4 +21,6 @@
   color: var(--c-muted);
 }
 .site-footer__disclaimer { color: var(--c-text); }
-.site-footer__staff { color: var(--c-muted); font-size: var(--fs-xs); }
+.site-footer__staff { display: inline-block; padding-block: 4px; color: var(--c-muted); font-size: var(--fs-xs); } /* 24px tall to tap */
+/* A long email address may break rather than push a narrow screen sideways. */
+.site-footer__contact { min-width: 0; overflow-wrap: anywhere; }
