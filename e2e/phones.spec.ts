@@ -18,8 +18,30 @@ function layoutProblems(page: Page): Promise<string[]> {
     const problems: string[] = [];
     const doc = document.documentElement;
     if (doc.scrollWidth > doc.clientWidth + 1) {
+      // Name what sticks out (elements whose parent still fits, and text running past its box).
+      const W = doc.clientWidth + 1;
+      const name = (el: Element) =>
+        `${el.tagName.toLowerCase()}${typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).join('.') : ''}`;
+      const culprits = [...document.body.querySelectorAll('*')]
+        .filter(
+          (el) =>
+            el.getBoundingClientRect().right > W &&
+            el.parentElement!.getBoundingClientRect().right <= W,
+        )
+        .map(name);
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      while (walker.nextNode()) {
+        const text = walker.currentNode;
+        if (!text.textContent?.trim()) continue;
+        range.selectNodeContents(text);
+        if (range.getBoundingClientRect().right > W)
+          culprits.push(
+            `text "${text.textContent.trim().slice(0, 30)}" in ${name(text.parentElement!)}`,
+          );
+      }
       problems.push(
-        `page scrolls sideways (${doc.scrollWidth}px wide on a ${doc.clientWidth}px screen)`,
+        `page scrolls sideways (${doc.scrollWidth}px wide on a ${doc.clientWidth}px screen; sticking out: ${culprits.slice(0, 4).join(', ')})`,
       );
     }
     // Inside a sideways scroller (a table, a column strip) things are meant to run off screen.
@@ -78,7 +100,8 @@ for (const phone of PHONES) {
       await fixClock(page);
       for (const p of PAGES) {
         await page.goto(p.path);
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText(p.h1);
+        // Six phones load pages at once; give a slow page more than the default 5 s.
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(p.h1, { timeout: 15_000 });
         await checkScreen(page, info, p.path);
       }
       await page.goto('/');

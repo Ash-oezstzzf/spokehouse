@@ -3,7 +3,7 @@
 .svc__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
 .svc__icon { color: var(--c-line); }
 .svc__name { font-size: var(--fs-lg); }
-.svc__name a { color: inherit; text-decoration: none; }
+.svc__name a { display: inline-block; padding-block: 2px; color: inherit; text-decoration: none; } /* 24px tall to tap */
 .svc__name a:hover { text-decoration: underline; }
 .svc__desc { color: var(--c-muted); }
 .svc__meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2) var(--sp-4); }
