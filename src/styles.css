@@ -248,6 +248,9 @@ hr { border: 0; border-top: 1px solid var(--c-border-subtle); margin-block: var(
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
+  /* Never wider than its container: on a very narrow screen the label wraps instead. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
   transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .btn:active { translate: 0 1px; }
@@ -423,4 +426,10 @@ legend { font-weight: 600; padding: 0; margin-bottom: var(--sp-2); }
 @media print {
   .u-grid-bg { background: none; }
   .btn, .skip-link { display: none; }
+}
+
+/* Very narrow screens (a folded phone, or a phone zoomed to 200%): a long word may break anywhere,
+   so no single word sets a minimum width that pushes the page sideways. */
+@media (max-width: 20rem) {
+  body { overflow-wrap: anywhere; }
 }
