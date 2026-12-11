@@ -1,0 +1,34 @@
+{
+  "siteUrl": "https://ash-oezstzzf.github.io/spokehouse/",
+  "siteName": "Spokehouse Cycle Repair",
+  "locale": "en_GB",
+  "image": "og-image.png",
+  "imageAlt": "Spokehouse Cycle Repair home page: fair fixed prices for bike repairs in Millbrook",
+  "pages": [
+    {
+      "path": "",
+      "title": "Spokehouse Cycle Repair · Millbrook",
+      "description": "Spokehouse Cycle Repair in Millbrook: fair fixed prices for bike repairs, servicing, wheel building and e-bikes. A fictional demo site."
+    },
+    {
+      "path": "services",
+      "title": "Services & prices · Spokehouse",
+      "description": "Fixed prices for bike repairs and servicing, no surprises. If we find something else while we work, we ask you first."
+    },
+    {
+      "path": "bikes",
+      "title": "Refurbished bikes · Spokehouse",
+      "description": "Refurbished bikes, stripped, checked and set up in the workshop, each with a 6-month warranty and a free basic service after 3 months."
+    },
+    {
+      "path": "visit",
+      "title": "About & visit · Spokehouse",
+      "description": "Where to find Spokehouse Cycle Repair in Millbrook, when the workshop is open, and the two people who look after your bike."
+    },
+    {
+      "path": "booking",
+      "title": "Book a repair · Spokehouse",
+      "description": "Tell Spokehouse what is wrong with your bike and get a reply within one working day with a suggested slot."
+    }
+  ]
+}
