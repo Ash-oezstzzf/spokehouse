@@ -43,11 +43,15 @@ jobs:
           path: test-results
           retention-days: 7
 
-      - name: GitHub Pages build (base href /spokehouse/, 404.html identical to index.html)
+      - name: GitHub Pages build (base href /spokehouse/; every page file loads the app)
         run: |
           npm run build:pages
-          cmp dist/spokehouse/browser/index.html dist/spokehouse/browser/404.html
-          grep -q '<base href="/spokehouse/">' dist/spokehouse/browser/index.html
+          for page in index 404 services bikes visit booking; do
+            file=dist/spokehouse/browser/$page.html
+            grep -q '<base href="/spokehouse/">' $file
+            grep -q '<app-root>' $file
+            grep -q 'property="og:image"' $file
+          done
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.event_name != 'pull_request'
         with:
